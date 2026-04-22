@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Erika 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lora', serif;
+    background: #0d0010;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── FLOATING HEARTS BACKGROUND ─── */
+  #hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .bg-heart {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: floatUp var(--dur) ease-in var(--delay) infinite;
+    left: var(--x);
+  }
+  @keyframes floatUp {
+    0%   { opacity: 0; transform: translateY(110vh) scale(0.5) rotate(var(--rot)); }
+    10%  { opacity: 0.35; }
+    90%  { opacity: 0.2; }
+    100% { opacity: 0; transform: translateY(-10vh) scale(1.1) rotate(calc(var(--rot) + 30deg)); }
+  }
+
+  /* ─── PAGES ─── */
+  .page {
+    display: none;
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+  }
+  .page.active { display: flex; }
+
+  /* ─── PAGE 1 – KNOCK KNOCK ─── */
+  #page1 {
+    background: radial-gradient(ellipse at 50% 60%, #3b0045 0%, #0d0010 70%);
+  }
+  #page1 .envelope {
+    font-size: 7rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+    filter: drop-shadow(0 0 30px #ff6bd680);
+    animation: pulse 2s ease-in-out infinite;
+    user-select: none;
+  }
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50%      { transform: scale(1.08); }
+  }
+  #page1 .envelope:hover { transform: scale(1.15) rotate(-5deg); }
+  #page1 h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: #ffb3e6;
+    margin-top: 1.5rem;
+    text-shadow: 0 0 20px #ff6bd6;
+    animation: fadeInUp 1s ease both;
+  }
+  #page1 p {
+    color: #e8a0d0;
+    margin-top: 0.6rem;
+    font-style: italic;
+    font-size: 1rem;
+    animation: fadeInUp 1.4s ease both;
+  }
+
+  /* ─── PAGE 2 – QUESTIONS ─── */
+  #page2 {
+    background: radial-gradient(ellipse at 40% 50%, #1a0030 0%, #0d0010 70%);
+  }
+  .q-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,107,214,0.3);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    max-width: 480px;
+    width: 100%;
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.6s ease both;
+  }
+  .q-card h3 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #ffb3e6;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 15px #ff6bd6;
+  }
+  .question-text {
+    font-size: 1.2rem;
+    color: #f0d0f0;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+    min-height: 3.5rem;
+  }
+  .btn-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    transition: all 0.25s;
+    font-weight: 600;
+  }
+  .btn-yes {
+    background: linear-gradient(135deg, #ff6bd6, #d946ef);
+    color: #fff;
+    box-shadow: 0 4px 20px #d946ef60;
+  }
+  .btn-yes:hover { transform: scale(1.08); box-shadow: 0 6px 28px #d946efaa; }
+  .btn-no {
+    background: rgba(255,255,255,0.08);
+    color: #e8a0d0;
+    border: 1px solid rgba(255,107,214,0.3);
+  }
+  .btn-no:hover { background: rgba(255,107,214,0.12); }
+  .progress-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,107,214,0.2);
+    transition: background 0.4s;
+  }
+  .dot.done { background: #ff6bd6; box-shadow: 0 0 8px #ff6bd6; }
+
+  /* ─── PAGE 3 – I LOVE YOU ─── */
+  #page3 {
+    background: radial-gradient(ellipse at 50% 40%, #3b0030 0%, #0d0010 70%);
+    overflow: hidden;
+  }
+  #page3 .big-heart {
+    font-size: 6rem;
+    animation: heartBeat 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px #ff4d9d);
+    margin-bottom: 1.5rem;
+  }
+  @keyframes heartBeat {
+    0%,100% { transform: scale(1); }
+    14%      { transform: scale(1.15); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.1); }
+    70%      { transform: scale(1); }
+  }
+  #page3 h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 10vw, 6rem);
+    background: linear-gradient(135deg, #ff9de2, #ff4d9d, #ffb347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+    line-height: 1.1;
+    animation: fadeInUp 0.8s ease both;
+  }
+  #page3 .subtitle {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: #f0b8e0;
+    margin-top: 1rem;
+    font-style: italic;
+    animation: fadeInUp 1.2s ease both;
+    max-width: 500px;
+  }
+  #page3 .message-box {
+    margin-top: 2rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,107,214,0.25);
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 500px;
+    color: #f5d0f5;
+    line-height: 1.8;
+    font-size: 1rem;
+    animation: fadeInUp 1.6s ease both;
+  }
+  #page3 .message-box p { margin-bottom: 0.8rem; }
+  #page3 .message-box p:last-child { margin-bottom: 0; }
+  .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #ff9de2;
+    margin-top: 0.5rem;
+  }
+
+  /* ─── CONFETTI ─── */
+  .confetti-piece {
+    position: fixed;
+    width: 10px; height: 10px;
+    top: -10px;
+    border-radius: 2px;
+    animation: confettiFall var(--cf-dur) ease-in var(--cf-delay) forwards;
+    z-index: 999;
+    left: var(--cf-x);
+    background: var(--cf-color);
+    transform: rotate(var(--cf-rot));
+  }
+  @keyframes confettiFall {
+    0%   { top: -10px; opacity: 1; }
+    80%  { opacity: 1; }
+    100% { top: 110vh; opacity: 0; transform: rotate(calc(var(--cf-rot) + 720deg)) translateX(var(--cf-drift)); }
+  }
+
+  /* ─── UTILITIES ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RIPPLE on envelope click ─── */
+  .ripple-ring {
+    position: fixed;
+    border-radius: 50%;
+    border: 3px solid #ff6bd6;
+    animation: rippleOut 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+  @keyframes rippleOut {
+    from { opacity: 0.8; transform: scale(0); }
+    to   { opacity: 0; transform: scale(6); }
+  }
+
+  /* ─── Page transition overlay ─── */
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: #0d0010;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  #overlay.in  { opacity: 1; }
+  #overlay.out { opacity: 0; }
+</style>
+</head>
+<body>
+
+<!-- Background hearts -->
+<div id="hearts-bg"></div>
+<!-- Transition overlay -->
+<div id="overlay"></div>
+
+<!-- ═══════════════ PAGE 1 ═══════════════ -->
+<div class="page active" id="page1">
+  <div class="envelope" id="envelopeBtn" title="Click me!">💌</div>
+  <h2>Hey Erika, I have something for you... 🌸</h2>
+  <p>Tap the envelope to open 💌</p>
+</div>
+
+<!-- ═══════════════ PAGE 2 ═══════════════ -->
+<div class="page" id="page2">
+  <div class="q-card">
+    <h3>For you, Erika 💕</h3>
+    <div class="question-text" id="qText"></div>
+    <div class="btn-row">
+      <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+      <button class="btn btn-no"  id="noBtn">No 🙈</button>
+    </div>
+    <div class="progress-dots" id="dots"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ PAGE 3 ═══════════════ -->
+<div class="page" id="page3">
+  <div class="big-heart">❤️</div>
+  <h1>Erika,<br>I Love You<br>So Much</h1>
+  <p class="subtitle">More than words could ever say, Erika Dumamba Samama... 💫</p>
+  <div class="message-box">
+    <p>Every single day, you make my life brighter just by being in it. 🌟</p>
+    <p>You are my favorite person, my calm, my happiness, and my home. 🏡</p>
+    <p>Thank you for existing and for being mine, Erika. I am the luckiest person alive. 🍀</p>
+    <p class="signature">— Always yours 💕</p>
+  </div>
+</div>
+
+<script>
+  /* ── Floating hearts background ── */
+  const hbg = document.getElementById('hearts-bg');
+  const emojis = ['❤️','💖','💗','💕','💞','🌸','✨','💫'];
+  for (let i = 0; i < 30; i++) {
+    const s = document.createElement('span');
+    s.className = 'bg-heart';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.setProperty('--x', Math.random() * 100 + 'vw');
+    s.style.setProperty('--dur', (8 + Math.random() * 14) + 's');
+    s.style.setProperty('--delay', (Math.random() * 12) + 's');
+    s.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
+    hbg.appendChild(s);
+  }
+
+  /* ── Page switch ── */
+  function goTo(id) {
+    const ov = document.getElementById('overlay');
+    ov.classList.add('in');
+    setTimeout(() => {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      ov.classList.remove('in');
+    }, 500);
+  }
+
+  /* ── Ripple effect ── */
+  function ripple(x, y) {
+    const r = document.createElement('div');
+    r.className = 'ripple-ring';
+    const size = 80;
+    r.style.cssText = `width:${size}px;height:${size}px;left:${x - size/2}px;top:${y - size/2}px`;
+    document.body.appendChild(r);
+    r.addEventListener('animationend', () => r.remove());
+  }
+
+  /* ── Confetti ── */
+  function boom() {
+    const colors = ['#ff6bd6','#ffb347','#ff4d9d','#a78bfa','#34d399','#60a5fa','#fbbf24'];
+    for (let i = 0; i < 80; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.setProperty('--cf-x', Math.random() * 100 + 'vw');
+      c.style.setProperty('--cf-dur', (1.5 + Math.random() * 2) + 's');
+      c.style.setProperty('--cf-delay', (Math.random() * 0.8) + 's');
+      c.style.setProperty('--cf-color', colors[Math.floor(Math.random() * colors.length)]);
+      c.style.setProperty('--cf-rot', Math.random() * 360 + 'deg');
+      c.style.setProperty('--cf-drift', (Math.random() * 100 - 50) + 'px');
+      document.body.appendChild(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  }
+
+  /* ── Page 1: envelope click ── */
+  document.getElementById('envelopeBtn').addEventListener('click', e => {
+    ripple(e.clientX, e.clientY);
+    setTimeout(() => goTo('page2'), 300);
+  });
+
+  /* ── Page 2: questions ── */
+  const questions = [
+    "Erika, are you the most beautiful person I know? 🌺",
+    "Do you make every single day feel magical? ✨",
+    "Are you my favorite human in the whole universe? 🌍",
+    "Do I think about you every single day, Erika? 💭",
+    "Are you worth every cheesy thing I've ever said? 😄"
+  ];
+
+  let qi = 0;
+  const qText = document.getElementById('qText');
+  const dotsEl = document.getElementById('dots');
+
+  // Build dots
+  questions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.id = 'dot' + i;
+    dotsEl.appendChild(d);
+  });
+
+  function showQ() {
+    qText.style.opacity = 0;
+    setTimeout(() => {
+      qText.textContent = questions[qi];
+      qText.style.transition = 'opacity 0.4s';
+      qText.style.opacity = 1;
+    }, 200);
+  }
+  showQ();
+
+  function nextQ() {
+    document.getElementById('dot' + qi).classList.add('done');
+    qi++;
+    if (qi < questions.length) {
+      showQ();
+    } else {
+      boom();
+      setTimeout(() => { goTo('page3'); setTimeout(boom, 600); }, 600);
+    }
+  }
+
+  document.getElementById('yesBtn').addEventListener('click', nextQ);
+
+  // "No" button runs away 😂
+  const noBtn = document.getElementById('noBtn');
+  noBtn.addEventListener('mouseenter', () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = Math.random() * maxX + 'px';
+    noBtn.style.top  = Math.random() * maxY + 'px';
+  });
+  noBtn.addEventListener('click', () => {
+    noBtn.textContent = 'Haha nope! 😜';
+    setTimeout(() => { noBtn.textContent = 'No 🙈'; }, 1000);
+  });
+
+  /* ── Page 3 confetti on load ── */
+  // Fired when page3 becomes active — we fire boom() in the goTo callback above
+</script>
+</body>
+</html>
